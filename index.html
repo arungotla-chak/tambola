@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Helvetica Neue'; color: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Helvetica Neue'; color: #000000; min-height: 12.0px}
+    span.s1 {font: 11.0px 'Apple Color Emoji'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;Ugadi Musical Tambola&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body { font-family: Arial; text-align:center; background:#fff8e1;}</p>
+<p class="p1">h1 { color:#2e7d32; }</p>
+<p class="p1">.grid { display:grid; grid-template-columns: repeat(6, 1fr); gap:8px; max-width:600px; margin:auto;}</p>
+<p class="p1">.cell {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:10px; border:2px solid #2e7d32; background:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer; min-height:60px; display:flex; align-items:center; justify-content:center;</p>
+<p class="p1">}</p>
+<p class="p1">.cell.checked { background:#a5d6a7; text-decoration:line-through;}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;h1&gt;<span class="s1">🌸</span> Ugadi Musical Tambola <span class="s1">🌸</span>&lt;/h1&gt;</p>
+<p class="p1">&lt;p id="ticket"&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="grid" id="board"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const songs = [</p>
+<p class="p1">"Samajavaragamana","Butta Bomma","Oo Antava","Naatu Naatu","Srivalli",</p>
+<p class="p1">"Inkem Inkem","Ramuloo Ramulaa","Vachinde","Mind Block","Seeti Maar",</p>
+<p class="p1">"Top Lesi Poddi","Nee Kannu","Dhivara","Saami Saami","Pilla Ra",</p>
+<p class="p1">"Blockbuster","Jigelu Rani","Padara Padara","Rangamma","Adhento Gaani",</p>
+<p class="p1">"Ninne Ninne","Crazy Feeling","Love Dhebba","Swing Zara","Evare",</p>
+<p class="p1">"Gudilo Badilo","Hey Pillagaada","Neeli Neeli","Priyathama","Yenti Yenti"</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// get ticket number from URL</p>
+<p class="p1">const params = new URLSearchParams(window.location.search);</p>
+<p class="p1">const ticketNum = params.get("t") || 1;</p>
+<p class="p1">document.getElementById("ticket").innerText = "Ticket #" + ticketNum;</p>
+<p class="p2"><br></p>
+<p class="p1">// shuffle songs uniquely based on ticket number</p>
+<p class="p1">function seededShuffle(array, seed) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let arr = [...array];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = arr.length - 1; i &gt; 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let j = (seed * (i + 3) + i) % arr.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[arr[i], arr[j]] = [arr[j], arr[i]];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return arr;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">const selected = seededShuffle(songs, parseInt(ticketNum)).slice(0,18);</p>
+<p class="p2"><br></p>
+<p class="p1">const board = document.getElementById("board");</p>
+<p class="p2"><br></p>
+<p class="p1">selected.forEach(song =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const div = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.className = "cell";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.innerText = song;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.onclick = () =&gt; div.classList.toggle("checked");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>board.appendChild(div);</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
